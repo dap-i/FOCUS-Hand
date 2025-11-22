@@ -1,0 +1,6 @@
+python tools/csv_to_pt.py --csv path/to/grasp_log.csv --out_dir data/ctrl
+
+python dataloader/compute_normalization_ctrl.py \
+  --pt_dir data/ctrl/train --save_path data/ctrl/norm_stats.pt
+
+python train.py

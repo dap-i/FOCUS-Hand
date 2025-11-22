@@ -1,0 +1,63 @@
+<mujoco model="flex_grid">
+  <option timestep="0.002"/>
+  <size njmax="500" nconmax="100"/>
+  <visual>
+    <quality shadowsize="4096"/>
+  </visual>
+
+  <default>
+    <geom type="sphere" size="0.01" rgba="0.6 0.6 1 1"/>
+    <joint type="ball"/>
+    <site size="0.002"/>
+  </default>
+
+  <worldbody>
+    <!-- Anchor for fixing one point -->
+    <body name="anchor" pos="0.05 0.05 0.1">
+      <site name="s_anchor"/>
+    </body>
+
+    <!-- 3x3 nodes -->
+    <!-- row 0 -->
+    <body name="node_00" pos="0.00 0.00 0.05"><geom/><joint/><site name="s_00" pos="0 0 0"/></body>
+    <body name="node_01" pos="0.05 0.00 0.05"><geom/><joint/><site name="s_01" pos="0 0 0"/></body>
+    <body name="node_02" pos="0.10 0.00 0.05"><geom/><joint/><site name="s_02" pos="0 0 0"/></body>
+
+    <!-- row 1 -->
+    <body name="node_10" pos="0.00 0.05 0.05"><geom/><joint/><site name="s_10" pos="0 0 0"/></body>
+    <body name="node_11" pos="0.05 0.05 0.05"><geom/><joint/><site name="s_11" pos="0 0 0"/></body>
+    <body name="node_12" pos="0.10 0.05 0.05"><geom/><joint/><site name="s_12" pos="0 0 0"/></body>
+
+    <!-- row 2 -->
+    <body name="node_20" pos="0.00 0.10 0.05"><geom/><joint/><site name="s_20" pos="0 0 0"/></body>
+    <body name="node_21" pos="0.05 0.10 0.05"><geom/><joint/><site name="s_21" pos="0 0 0"/></body>
+    <body name="node_22" pos="0.10 0.10 0.05"><geom/><joint/><site name="s_22" pos="0 0 0"/></body>
+  </worldbody>
+
+  <tendon>
+    <!-- Horizontal and vertical springs -->
+    <spatial stiffness="100" damping="1"><site site="s_00"/><site site="s_01"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_01"/><site site="s_02"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_10"/><site site="s_11"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_11"/><site site="s_12"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_20"/><site site="s_21"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_21"/><site site="s_22"/></spatial>
+
+    <spatial stiffness="100" damping="1"><site site="s_00"/><site site="s_10"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_10"/><site site="s_20"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_01"/><site site="s_11"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_11"/><site site="s_21"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_02"/><site site="s_12"/></spatial>
+    <spatial stiffness="100" damping="1"><site site="s_12"/><site site="s_22"/></spatial>
+
+    <!-- Diagonal springs (optional for extra stiffness) -->
+    <spatial stiffness="50" damping="0.5"><site site="s_00"/><site site="s_11"/></spatial>
+    <spatial stiffness="50" damping="0.5"><site site="s_02"/><site site="s_11"/></spatial>
+    <spatial stiffness="50" damping="0.5"><site site="s_20"/><site site="s_11"/></spatial>
+    <spatial stiffness="50" damping="0.5"><site site="s_22"/><site site="s_11"/></spatial>
+
+    <!-- Anchor -->
+    <spatial stiffness="300" damping="2"><site site="s_anchor"/><site site="s_11"/></spatial>
+  </tendon>
+</mujoco>
+
